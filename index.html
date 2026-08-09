@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherWave | Weather Application</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="weather-effects">
+
+        <div id="sun-effect" class="weather-effect">
+            <div class="sun"></div>
+            <div class="sun-rays"></div>
+        </div>
+
+        <div id="cloud-effect" class="weather-effect">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+
+        <div id="rain-effect" class="weather-effect"></div>
+
+        <div id="water-effect" class="weather-effect">
+            <div class="water-overlay"></div>
+            <div id="water-drops"></div>
+
+            <button id="clear-view-btn">
+                ✨ Clear View
+            </button>
+        </div>
+
+        <div id="fog-effect" class="weather-effect">
+            <div class="fog-layer fog-1"></div>
+            <div class="fog-layer fog-2"></div>
+        </div>
+
+        <div id="snow-effect" class="weather-effect"></div>
+
+        <div id="lightning-effect" class="weather-effect"></div>
+
+    </div>
+
+
+    <main class="app-container">
+
+        <header class="app-header">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    🌤️
+                </div>
+
+                <div>
+                    <h1>WeatherWave</h1>
+                    <p>Weather around the world</p>
+                </div>
+
+            </div>
+
+            <div class="header-date">
+
+                <span id="current-day">
+                    Sunday
+                </span>
+
+                <span id="current-date">
+                    09 August 2026
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="city-input"
+                    placeholder="Search city or location..."
+                    autocomplete="off"
+                >
+
+                <button id="search-btn">
+                    Search
+                </button>
+
+            </div>
+
+
+            <div class="location-actions">
+
+                <button
+                    id="location-btn"
+                    class="action-btn"
+                >
+                    📍 Use My Location
+                </button>
+
+                <button
+                    id="map-btn"
+                    class="action-btn map-btn"
+                >
+                    🗺️ Choose on Map
+                </button>
+
+            </div>
+
+
+            <div
+                id="search-suggestions"
+                class="search-suggestions"
+            ></div>
+
+        </section>
+
+
+        <div
+            id="error-message"
+            class="message error-message"
+        >
+            <span>⚠️</span>
+            <p>Unable to find that location.</p>
+        </div>
+
+
+        <div
+            id="loading"
+            class="message loading"
+        >
+            <div class="loader"></div>
+            <p>Fetching weather...</p>
+        </div>
+
+
+        <section
+            id="weather-content"
+            class="weather-content"
+        >
+
+            <div class="location-heading">
+
+                <div>
+
+                    <span class="small-label">
+                        CURRENT WEATHER
+                    </span>
+
+                    <h2 id="city-name">
+                        Bengaluru
+                    </h2>
+
+                    <p id="country-name">
+                        India
+                    </p>
+
+                </div>
+
+                <div class="weather-time">
+
+                    <span>
+                        Local Time
+                    </span>
+
+                    <strong id="local-time">
+                        --:--
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="current-weather-card">
+
+                <div class="temperature-section">
+
+                    <div
+                        id="weather-icon"
+                        class="weather-icon"
+                    >
+                        🌤️
+                    </div>
+
+                    <div class="temperature">
+
+                        <span id="temperature">
+                            --
+                        </span>
+
+                        <sup>
+                            °C
+                        </sup>
+
+                    </div>
+
+                    <p id="weather-description">
+                        Loading weather...
+                    </p>
+
+                    <p class="feels-like">
+                        Feels like
+                        <strong id="feels-like">
+                            --°C
+                        </strong>
+                    </p>
+
+                </div>
+
+
+                <div class="weather-details">
+
+                    <div class="detail-card">
+
+                        <span class="detail-icon">
+                            💧
+                        </span>
+
+                        <div>
+                            <small>
+                                Humidity
+                            </small>
+
+                            <strong id="humidity">
+                                --%
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <span class="detail-icon">
+                            💨
+                        </span>
+
+                        <div>
+                            <small>
+                                Wind Speed
+                            </small>
+
+                            <strong id="wind-speed">
+                                -- km/h
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <span class="detail-icon">
+                            🌡️
+                        </span>
+
+                        <div>
+                            <small>
+                                Pressure
+                            </small>
+
+                            <strong id="pressure">
+                                -- hPa
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="detail-card">
+
+                        <span class="detail-icon">
+                            👁️
+                        </span>
+
+                        <div>
+                            <small>
+                                Visibility
+                            </small>
+
+                            <strong id="visibility">
+                                -- km
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="analysis-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="small-label">
+                        WEATHER INSIGHT
+                    </span>
+
+                    <h2>
+                        Today's Analysis
+                    </h2>
+                </div>
+
+            </div>
+
+            <div
+                id="weather-analysis"
+                class="analysis-card"
+            >
+                Loading weather analysis...
+            </div>
+
+        </section>
+
+
+        <section class="sun-section">
+
+            <div class="sun-card">
+
+                <span class="sun-card-icon">
+                    🌅
+                </span>
+
+                <div>
+
+                    <small>
+                        Sunrise
+                    </small>
+
+                    <strong id="sunrise">
+                        --:--
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="sun-card">
+
+                <span class="sun-card-icon">
+                    🌇
+                </span>
+
+                <div>
+
+                    <small>
+                        Sunset
+                    </small>
+
+                    <strong id="sunset">
+                        --:--
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="forecast-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="small-label">
+                        FORECAST
+                    </span>
+
+                    <h2>
+                        5-Day Forecast
+                    </h2>
+
+                </div>
+
+                <span class="forecast-hint">
+                    Upcoming weather
+                </span>
+
+            </div>
+
+
+            <div
+                id="forecast-container"
+                class="forecast-container"
+            ></div>
+
+        </section>
+
+
+        <footer class="copyright-panel">
+
+            <div class="footer-brand">
+
+                <span class="footer-icon">
+                    🌤️
+                </span>
+
+                <div>
+
+                    <strong>
+                        WeatherWave
+                    </strong>
+
+                    <p>
+                        Real-time weather, beautifully presented.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-center">
+
+                <p>
+                    ©
+                    <span id="copyright-year">
+                        2026
+                    </span>
+                    WeatherWave. All Rights Reserved.
+                </p>
+
+                <p>
+                    Made with ❤️ using HTML • CSS • JavaScript
+                </p>
+
+            </div>
+
+
+            <div class="footer-api">
+
+                <span>
+                    Weather data powered by
+                </span>
+
+                <strong>
+                    OpenWeather
+                </strong>
+
+                <small>
+                    Maps © OpenStreetMap contributors
+                </small>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <div
+        id="map-modal"
+        class="map-modal"
+    >
+
+        <div class="map-window">
+
+            <div class="map-header">
+
+                <div>
+
+                    <span class="small-label">
+                        LOCATION SELECTOR
+                    </span>
+
+                    <h2>
+                        Choose a Location
+                    </h2>
+
+                </div>
+
+                <button
+                    id="close-map-btn"
+                    class="close-map-btn"
+                >
+                    ✕
+                </button>
+
+            </div>
+
+
+            <div class="map-search">
+
+                <input
+                    type="text"
+                    id="map-search-input"
+                    placeholder="Search location on map..."
+                >
+
+                <button id="map-search-btn">
+                    Search
+                </button>
+
+            </div>
+
+
+            <div id="map"></div>
+
+
+            <div class="selected-location">
+
+                <div>
+
+                    <span>
+                        Selected location
+                    </span>
+
+                    <strong id="selected-location-name">
+                        Click on the map
+                    </strong>
+
+                </div>
+
+                <button
+                    id="use-map-location-btn"
+                    disabled
+                >
+                    Use This Location
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
